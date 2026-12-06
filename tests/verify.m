@@ -1,0 +1,12 @@
+addpath('src'); r=commwave(); s=r.series;
+assert(all(r.clean==0)); disp('PASS both noiseless receivers');
+assert(r.am_error<1e-10); disp('PASS coherent AM recovery');
+assert(all(all(s(:,4:5)>=0 & s(:,4:5)<=1)));disp('PASS BER bounds');
+assert(all(s(1,4:5)>0.1) && all(s(end,4:5)<0.01));disp('PASS noise degradation');
+assert(all(diff(s(:,4))<=0) && all(diff(s(:,5))<=0));disp('PASS shared-noise SNR sweep');
+assert(all(s(:,3)<=s(:,2)));disp('PASS coherent PSK error comparison');
+assert(all(diff(s(:,6))>0) && abs(s(1,6)-3000*log2(1+10^-1.4))<1e-9);disp('PASS AWGN capacity');
+assert(all(r.bw>0) && all(r.bw<8000));disp('PASS central 99 percent spectrum width');
+fprintf('N=%d AM_RMS=%.3g bandwidth_Hz AM=%.2f ASK=%.2f PSK=%.2f\n',s(1,7),r.am_error,r.bw);
+disp('sample_SNR_dB ASK_errors PSK_errors BER_ASK BER_PSK capacity_bit_s symbols');disp(s);
+csvwrite('examples/channel.csv',s);csvwrite('examples/spectra.csv',r.spectra);csvwrite('examples/am.csv',r.am);

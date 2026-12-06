@@ -1,0 +1,49 @@
+$ 'python' --version
+Python 3.13.13
+exit=0
+$ wsl -d ECEPortfolioLab -- octave-cli --version
+GNU Octave, version 8.4.0
+Copyright (C) 1993-2023 The Octave Project Developers.
+This is free software; see the source code for copying conditions.
+There is ABSOLUTELY NO WARRANTY; not even for MERCHANTABILITY or
+FITNESS FOR A PARTICULAR PURPOSE.
+
+Octave was configured for "x86_64-pc-linux-gnu".
+
+Additional information about Octave is available at https://www.octave.org.
+
+Please contribute if you find this software useful.
+For more information, visit https://www.octave.org/get-involved.html
+
+Read https://www.octave.org/bugs.html to learn how to submit bug reports.
+exit=0
+$ wsl -d ECEPortfolioLab -- octave-cli --quiet --no-init-file tests/verify.m
+PASS both noiseless receivers
+PASS coherent AM recovery
+PASS BER bounds
+PASS noise degradation
+PASS shared-noise SNR sweep
+PASS coherent PSK error comparison
+PASS AWGN capacity
+PASS central 99 percent spectrum width
+N=32768 AM_RMS=1.67e-14 bandwidth_Hz AM=205.08 ASK=5335.94 PSK=6849.61
+sample_SNR_dB ASK_errors PSK_errors BER_ASK BER_PSK capacity_bit_s symbols
+ Columns 1 through 6:
+
+  -1.4000e+01   9.3120e+03   6.8750e+03   2.8418e-01   2.0981e-01   1.6896e+02
+  -1.0000e+01   6.0190e+03   3.3280e+03   1.8369e-01   1.0156e-01   4.1251e+02
+  -6.0000e+00   2.5020e+03   7.3000e+02   7.6355e-02   2.2278e-02   9.6990e+02
+  -2.0000e+00   4.2100e+02   3.3000e+01   1.2848e-02   1.0071e-03   2.1172e+03
+   2.0000e+00   1.0000e+01            0   3.0518e-04            0   4.1103e+03
+
+ Column 7:
+
+   3.2768e+04
+   3.2768e+04
+   3.2768e+04
+   3.2768e+04
+   3.2768e+04
+exit=0
+$ 'python' scripts/plot.py
+
+exit=0
